@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Best Assistant</title>
+	<link rel="shortcut icon" href="img/main_application_icon.ico" />
+	<link href="css/bootstrap.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="css/style.css" />
+	<link rel="stylesheet" href="css/components.css" />
+	<link rel="stylesheet" href="css/boxcount.css" />
+	<link rel="stylesheet" href="css/DatabaseModels.css" />
+	<link rel="stylesheet" href="css/putorderbox.css" />
+	<link rel="stylesheet" href="css/aside.css" />
+	<link rel="stylesheet" href="css/SectionForAcceptDelivery.css" />
+	<link rel="stylesheet" href="css/all.min.css" />
+	<link rel="stylesheet" href="css/message.css" />
+	<link rel="stylesheet" href="css/stock.css" />
+	<link rel="stylesheet" href="css/load.css" />
+	<link rel="stylesheet" href="css/game.css" />
+</head>
+
+<body>
+	<!-- Модальное окно -->
+	<div id="modal-overlay" class="modal-overlay">
+		<div class="modal-content">
+			<h1 id="modal-message">Загрузка...</h1>
+			<div class="progress-bar">
+				<div id="progress-fill-1" class="progress-fill"></div>
+			</div>
+			<div class="modal-footer">
+				<button id="close-modal-btn" class="close-button" style="display: none">
+					Закрыть
+				</button>
+				<button id="cancel-upload-btn" class="cancel-button">
+					Отменить загрузку
+				</button>
+			</div>
+		</div>
+	</div>
+	<div id="overlay">
+		⏳ Выполняется запрос... <span id="timer">0</span> сек
+	</div>
+	<div class="container">
+		<nav class="navbar navbar-expand-lg navbar-light" style="border-radius: 10px">
+			<a class="navbar-brand" href="#" style="color: black; font-weight: 500; font-size: 30px">Best
+				Assistant</a><br />
+			<span class="infoAboutNameDelivery"></span>
+			<span class="helpInfo">i
+				<div class="sectionforhelpInfo">
+					<ul class="ul-sectionforhelpInfo">
+						<li class="headli-sectionforhelpInfo li-sectionforhelpInfo">
+							Размер
+						</li>
+						<li class="li-sectionforhelpInfo">24-29 размер: по 40 пар</li>
+						<li class="li-sectionforhelpInfo">30-33 размер: по 30 пар</li>
+						<li class="li-sectionforhelpInfo">34-41 размер: по 20 пар</li>
+						<li class="li-sectionforhelpInfo">42-45 размер: по 15 пар</li>
+						<li class="headli-sectionforhelpInfo li-sectionforhelpInfo">
+							Исключение
+						</li>
+						<li class="li-sectionforhelpInfo">
+							Кроксы 34-35 размер: по 30 пар
+						</li>
+						<li class="li-sectionforhelpInfo">
+							100,102,103,105 арт: по 5 пар
+						</li>
+					</ul>
+				</div>
+			</span>
+			<div class="collapse navbar-collapse">
+				<ul class="navbar-nav mr-auto">
+					<li id="NavNewOrders" class="nav-item dropdown">
+						<a class="nav-link keyFontPrim" id="navbarDropdown" href="#"
+							onclick="openNewOrdersWindow()">Заказы</a>
+						<div class="dropdown-menu" aria-labelledby="navbarDropdown">
+							<a class="dropdown-item" href="#" onclick="chooseBrend('Armbest')">Armbest</a>
+							<a class="dropdown-item" href="#" onclick="chooseBrend('Best26')">Best26</a>
+							<a class="dropdown-item" href="#" onclick="chooseBrend('BestShoes')">BestShoes</a>
+							<a class="dropdown-item" href="#" onclick="chooseBrend('Arm2')">Arm2</a>
+						</div>
+					</li>
+					<li id="NavDelivery" class="nav-item">
+						<a class="nav-link keyFontPrim" href="#" onclick="openDeliveryWindow()">Распределение</a>
+					</li>
+					<li id="NavFinish" class="nav-item finishBoxForDelivery">
+						<a class="nav-link NavFinish keyFontPrim" href="#" onclick="finishDocument()">Завершить</a>
+					</li>
+				</ul>
+			</div>
+		</nav>
+		<!-- <input type="text" id="ChooseNameDelivery" placeholder="поставка" style="width: 100px;"> -->
+
+		<div id="loading-screen">
+			<img src="img/box.png" alt="" class="boxImg" />
+			<div class="packing-container">
+				<div class="box large-box"></div>
+				<img src="img/Тапки.png" alt="" class="item item1" />
+				<img src="img/Сапоги.png" alt="" class="item item2" />
+				<img src="img/Кроксы.png" alt="" class="item item3" />
+			</div>
+		</div>
+
+		<!-- Окно распределения заказов по коробкам -->
+		<section id="put_order_in_box"></section>
+
+		<!-- Список вывода заказов -->
+		<div id="OrdersList" class="listOrders"></div>
+
+		<!-- Секция для поставок, которые утвердили -->
+		<div class="" id="sectionForAcceptDelivery">
+			<div class="box AddNewBoxButton" id="AddNewBoxButton" onclick="AddNewBoxButton()" contenteditable="false"
+				style="opacity: 1">
+				+
+			</div>
+			<button class="buttonforCounterBoxAndItems" onclick="buttonforCounterBoxAndItems()">
+				🗘
+			</button>
+			<div class="flexrow">
+				<div class="sectionForAcceptDeliverynew"></div>
+				<div class="sectionForAcceptDeliveryold morning">
+					<div class="stockes morningstockes">
+						<article id="stock-first" class="stock firstStock"></article>
+
+						<article id="stock-second" class="stock secondStock"></article>
+
+						<article id="stock-third" class="stock thirdStock"></article>
+					</div>
+
+					<div class="stockes eveningstockes">
+						<article id="stock-first" class="stock firstStock"></article>
+
+						<article id="stock-second" class="stock secondStock"></article>
+
+						<article id="stock-third" class="stock thirdStock"></article>
+					</div>
+
+					<div class="stockes leftoversstockes">
+						<article id="stock-first" class="stock firstStock"></article>
+
+						<article id="stock-second" class="stock secondStock"></article>
+
+						<article id="stock-third" class="stock thirdStock"></article>
+					</div>
+				</div>
+			</div>
+
+			<article id="delivery-info-article" class="delivery-info-article">
+				<div class="areafordeliveryinfofromDB">
+					<form id="deliveryForm">
+						<div class="form-group">
+							<input type="number" id="deliveryId" name="deliveryId" placeholder="Введите номер поставки"
+								class="form-control" required />
+						</div>
+						<button type="submit" class="btn btn-primary">
+							Получить информацию о поставке
+						</button>
+					</form>
+					<div id="deliveryDetails" class="mt-4"></div>
+				</div>
+			</article>
+		</div>
+
+		<!-- Кнопка обновления моделей в бд -->
+		<div class="boxForButtonIpdate">
+			<button id="updateBDButton" onclick="loadData()" class="updateBD boxforinfoDB off">
+				Обновить модели
+			</button>
+		</div>
+
+		<!-- Секция для вывода моделей из бд -->
+		<div class="sectionForDatabaseModels" id="sectionForDatabaseModels"></div>
+		<canvas style="display: none" id="barcode"></canvas>
+		<canvas style="display: none" id="datamatrix"></canvas>
+		<canvas style="display: none" id="barcodeFull"></canvas>
+	</div>
+
+	<!-- Модульные окна -->
+	<div id="success-message">
+		<img class="exclamation_point_module" src="https://img.icons8.com/?size=100&id=63690&format=png&color=000000"
+			alt="" />
+		<div class="message">
+			<div class="text-message">Данные успешно сохранены.</div>
+		</div>
+	</div>
+
+	<div id="accept-block">
+		<div class="message">
+			<span>Вы согласны отвязать Четный знак?</span>
+			<div class="accept-message">
+				<button onclick="untileHonestSignYes()">Да</button>
+				<button onclick="untileHonestSignNo()">Нет</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="loadscreen">
+		<div class="loadscreenbox">
+			<div class="loader"></div>
+			<div class="loadscreenText">BEST</div>
+		</div>
+	</div>
+
+	<article id="LeftoversArea" class="stock LeftoversArea" title="Этого не должно было быть, но оно почему-то есть">
+		<div class="box mainbox Boxtransferredfordelivery LeftoversAreaBoxtransferredfordelivery" id="702-4"
+			style="transition: all 2s ease 0s; opacity: 1; height: 100%">
+			<ul style="height: 100%" class="UlForAreaLeftovers"></ul>
+			<p class="headerLabelForModel Itemsinbox" style="display: none">0</p>
+			<p class="headerLabelForModel maxItemsinbox" style="display: none">0</p>
+			<p class="StockArea" style="display: none"></p>
+		</div>
+		<button id="Untie_honest_sign" onclick="OpenuntileHonestSignModal()" class="Untie_honest_sign">
+			Вернуть ЧЗ
+		</button>
+	</article>
+
+	<aside class="aside">
+		<button class="menu-button">
+			<div class="menu-text">Панель управления</div>
+		</button>
+		<aside class="side-panel">
+			<button class="buttonInAsideForPost" id="SaveChanges" onclick="SendForDelivery()">
+				Загрузить в поставку
+			</button>
+			<button class="buttonInAsideForPost" id="approvedelivery" onclick="">
+				Выгрузить новые коробки
+			</button>
+			<button class="buttonInAsideForPost" id="changeItemsforDelivery" onclick="changeItemsforDelivery()">
+				Редактировать
+			</button>
+			<button class="buttonInAsideForPost" id="DownloadInLocalStorageChanges" onclick="saveData()">
+				Сохранить данные
+			</button>
+			<button class="buttonInAsideForPost" id="RemoveKYZReserved" onclick="removeKYZReserved()">
+				Снять КИЗ с резервов
+			</button>
+			<button class="buttonInAsideForPost ClearLocalStorage">
+				Удалить данные
+			</button>
+			<section class="SectionForBar">
+				<p class="labelForBar">Заказы</p>
+				<div class="progress-bar-order" title="Тут могла быть ваша реклама">
+					<div class="progress-fill-order"></div>
+				</div>
+				<p class="labelForBar">Подготовка к поставке</p>
+				<div class="progress-bar-model" title="Ждите">
+					<div class="progress-fill-model"></div>
+				</div>
+			</section>
+			<article id="infoAboutCountBoxes">
+				<div style="display: flex; justify-content: space-around">
+					<div>
+						<span class="countBoxLabel"><b>Заказов:</b> </span><span id="countBoxNumber"> 0</span> <br />
+					</div>
+					<div>
+						<span class="countBoxLabel"><b>Коробок:</b> </span><span id="countBoxNumb"> 0</span>
+					</div>
+				</div>
+				<input class="inputForDelivery" placeholder="Номер коробки" value="1" />
+				<section class="sectionforbuttonsChangeNameDelivery">
+					<button class="buttonForChangeNameDelivery buttonForChangeNameDeliverymorning"
+						onclick="ChangeNameDelivery('Утро')">
+						Утро
+					</button>
+					<button class="buttonForChangeNameDelivery buttonForChangeNameDeliveryevening"
+						onclick="ChangeNameDelivery('Вечер')">
+						Вечер
+					</button>
+					<button class="buttonForChangeNameDelivery buttonForChangeNameDeliveryleaft"
+						onclick="ChangeNameDelivery('Остатки')">
+						Остатки
+					</button>
+				</section>
+			</article>
+			<article class="BoxforchangeVariantForZIP">
+				<button class="changeVariantForZIP" onclick="finishDocument(1)">
+					0 - 25
+				</button>
+				<button class="changeVariantForZIP" onclick="finishDocument(2)">
+					25 - 50
+				</button>
+				<button class="changeVariantForZIP" onclick="finishDocument(3)">
+					50 - 75
+				</button>
+				<button class="changeVariantForZIP" onclick="finishDocument(4)">
+					75 - 100
+				</button>
+				<button class="changeVariantForZIP" onclick="finishDocument(5)">
+					100 - 125
+				</button>
+				<button class="changeVariantForZIP" onclick="finishDocument(6)">
+					125 - 150
+				</button>
+				<button class="changeVariantForZIP MaxchangeVariantForZIP" onclick="DwonloadNewExcelFileWithoutPdf()">
+					Скачать EXCEL
+				</button>
+				<button class="changeVariantForZIP MaxchangeVariantForZIP" onclick="finishDocument(8)">
+					!ПОЛНЫЙ ВПЕРЕД!
+				</button>
+			</article>
+		</aside>
+	</aside>
+	<!-- Библиотеки -->
+	<script src="libaries/axios.min.js"></script>
+	<script src="libaries/jszip.min.js"></script>
+	<script src="libaries/exceljs.min.js"></script>
+	<script src="libaries/bwip-js-min.js"></script>
+	<script src="libaries/jspdf.umd.min.js"></script>
+	<script src="libaries/lz-string.min.js"></script>
+
+	<!-- Ваши скрипты -->
+	<!-- PDF.js -->
+	<script type="module">
+		import { GlobalWorkerOptions, getDocument } from "./libaries/pdfjs-dist/build/pdf.mjs";
+		GlobalWorkerOptions.workerSrc = "./libaries/pdfjs-dist/build/pdf.worker.mjs";
+	</script>
+	<!-- PDF-Lib -->
+	<script src="libaries/pdf-lib.min.js"></script>
+	<script src="api.js"></script>
+	<script src="js/Mod.js"></script>
+	<script src="js/stickersList.js"></script>
+	<script src="changeboxscript/delivery.js"></script>
+	<script src="js/appData.js"></script>
+	<script src="js/NewQuests.js"></script>
+	<script src="js/removeKYZReserved.js"></script>
+	<script src="changeboxscript/saveData.js"></script>
+	<script src="js/PrintPDFDocument.js"></script>
+	<script src="changeboxscript/UntileHonestSign.js"></script>
+	<script src="js/app.js"></script>
+</body>
+
+</html>
